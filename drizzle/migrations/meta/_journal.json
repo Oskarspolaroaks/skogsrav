@@ -8,6 +8,13 @@
       "when": 1795601914126,
       "tag": "0000_remove_public_image_write_policies",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796116817690,
+      "tag": "0001_remove_public_image_list_policy",
+      "breakpoints": true
     }
   ]
 }
