@@ -17,6 +17,16 @@ interface ContactFormData {
   website?: string; // Honeypot field
 }
 
+const escapeHtml = (value: unknown): string =>
+  String(value ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+
+const clip = (value: unknown, max: number): string => String(value ?? "").trim().slice(0, max);
+
 const handler = async (req: Request): Promise<Response> => {
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsHeaders });
@@ -62,13 +72,24 @@ const handler = async (req: Request): Promise<Response> => {
 
     const resend = new Resend(RESEND_API_KEY);
 
-    const phoneDisplay = body.phone ? `${body.countryCode || ""} ${body.phone}`.trim() : "Not provided";
+    const rawName = clip(body.name, 200).replace(/[\r\n]+/g, " ");
+    const rawEmail = clip(body.email, 254);
+    const name = escapeHtml(rawName);
+    const email = escapeHtml(rawEmail);
+    const mailtoEmail = escapeHtml(encodeURIComponent(rawEmail).replace(/%40/g, "@"));
+    const company = escapeHtml(clip(body.company, 200)) || "Not provided";
+    const message = escapeHtml(clip(body.message, 5000));
+    const firstName = escapeHtml(rawName.split(" ")[0]);
+
+    const phoneDisplay = body.phone
+      ? escapeHtml(`${clip(body.countryCode, 10)} ${clip(body.phone, 30)}`.trim())
+      : "Not provided";
 
     const emailResponse = await resend.emails.send({
       from: "Skogsräv Contact <contact@hello.skogsrav.com>",
       to: ["hello@skogsrav.com"],
-      reply_to: body.email.trim(),
-      subject: `New Enquiry from ${body.name.trim()}`,
+      reply_to: rawEmail,
+      subject: `New Enquiry from ${rawName}`,
       html: `
         <!DOCTYPE html>
         <html>
@@ -87,15 +108,15 @@ const handler = async (req: Request): Promise<Response> => {
               <table style="width: 100%; border-collapse: collapse;">
                 <tr>
                   <td style="padding: 12px 0; border-bottom: 1px solid #eee; font-weight: 600; color: #666; width: 120px;">Name</td>
-                  <td style="padding: 12px 0; border-bottom: 1px solid #eee; color: #1a1a2e;">${body.name.trim()}</td>
+                  <td style="padding: 12px 0; border-bottom: 1px solid #eee; color: #1a1a2e;">${name}</td>
                 </tr>
                 <tr>
                   <td style="padding: 12px 0; border-bottom: 1px solid #eee; font-weight: 600; color: #666;">Company</td>
-                  <td style="padding: 12px 0; border-bottom: 1px solid #eee; color: #1a1a2e;">${body.company?.trim() || "Not provided"}</td>
+                  <td style="padding: 12px 0; border-bottom: 1px solid #eee; color: #1a1a2e;">${company}</td>
                 </tr>
                 <tr>
                   <td style="padding: 12px 0; border-bottom: 1px solid #eee; font-weight: 600; color: #666;">Email</td>
-                  <td style="padding: 12px 0; border-bottom: 1px solid #eee;"><a href="mailto:${body.email.trim()}" style="color: #ff6b35; text-decoration: none;">${body.email.trim()}</a></td>
+                  <td style="padding: 12px 0; border-bottom: 1px solid #eee;"><a href="mailto:${mailtoEmail}" style="color: #ff6b35; text-decoration: none;">${email}</a></td>
                 </tr>
                 <tr>
                   <td style="padding: 12px 0; border-bottom: 1px solid #eee; font-weight: 600; color: #666;">Phone</td>
@@ -106,12 +127,12 @@ const handler = async (req: Request): Promise<Response> => {
               <div style="margin-top: 24px;">
                 <h3 style="color: #1a1a2e; margin: 0 0 12px 0; font-size: 16px; font-weight: 600;">Message</h3>
                 <div style="background: #f8f9fa; padding: 20px; border-radius: 8px; border-left: 4px solid #ff6b35;">
-                  <p style="margin: 0; color: #333; white-space: pre-wrap;">${body.message.trim()}</p>
+                  <p style="margin: 0; color: #333; white-space: pre-wrap;">${message}</p>
                 </div>
               </div>
               
               <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid #eee; text-align: center;">
-                <a href="mailto:${body.email.trim()}" style="display: inline-block; background: #ff6b35; color: white; padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: 600;">Reply to ${body.name.trim().split(" ")[0]}</a>
+                <a href="mailto:${mailtoEmail}" style="display: inline-block; background: #ff6b35; color: white; padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: 600;">Reply to ${firstName}</a>
               </div>
             </div>
             
