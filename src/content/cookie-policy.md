@@ -31,6 +31,8 @@ We use Google Analytics 4, provided by Google Ireland Limited, to understand how
 - **_ga** — distinguishes visitors using a randomly generated identifier; expires after 2 years;
 - **_ga_CZQJ8PQX98** — keeps the state of the current visit; expires after 2 years.
 
+Google Analytics runs only after you give consent. When you first visit the website, a cookie banner asks whether you accept analytics. Until you click “Accept”, Google Analytics sets no cookies. If you click “Decline”, no Google Analytics cookies are set. Your choice is saved in your browser, and you can change it at any time with the “Cookie Settings” link in the website footer.
+
 Google Analytics collects information such as the pages visited, how the visitor arrived at the website, approximate location, device and browser type, and time spent on the website. This information is transmitted to and processed by Google, which may involve transfers outside the EU/EEA under the safeguards described in Google’s own terms. More information is available at policies.google.com/privacy.
 
 ### 3.3. Website Statistics Without Cookies
@@ -50,6 +52,8 @@ The contact form does not set cookies. Information submitted through the form is
 ## 4. Managing Cookies
 
 Most browsers allow you to view, block and delete cookies through their settings. Blocking the strictly necessary cookie may affect how the website works. Blocking analytics cookies does not affect the use of the website.
+
+You can accept or decline Google Analytics cookies at any time through the “Cookie Settings” link in the website footer. If you withdraw consent, Google Analytics stops setting cookies; cookies already stored can be deleted in your browser settings.
 
 You can also prevent Google Analytics from collecting data by using Google’s opt-out browser add-on, available at tools.google.com/dlpage/gaoptout.
 
