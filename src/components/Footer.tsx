@@ -220,6 +220,13 @@ export function Footer() {
                 >
                   Cookie Policy
                 </Link>
+                <button
+                  type="button"
+                  onClick={() => window.dispatchEvent(new Event("open-cookie-settings"))}
+                  className="text-xs text-muted-foreground hover:text-foreground transition-colors"
+                >
+                  Cookie Settings
+                </button>
               </div>
               <div className="flex items-center gap-4 text-xs text-muted-foreground">
                 <span>VAT Registered</span>

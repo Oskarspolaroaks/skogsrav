@@ -16,6 +16,7 @@ import { ContactModalProvider } from "@/contexts/ContactModalContext";
 import { ContactModal } from "@/components/ContactModal";
 import { ScrollToTop } from "@/components/ScrollToTop";
 import { Analytics, GA_MEASUREMENT_ID } from "@/components/Analytics";
+import { CookieConsent } from "@/components/CookieConsent";
 import NotFound from "@/pages/NotFound";
 import { reportLovableError } from "@/lib/lovable-error-reporting";
 import appCss from "../styles.css?url";
@@ -50,7 +51,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         async: true,
       },
       {
-        children: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.gtag=gtag;gtag('js',new Date());gtag('config','${GA_MEASUREMENT_ID}');`,
+        children: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.gtag=gtag;var c=null;try{c=localStorage.getItem('skogsrav_cookie_consent')}catch(e){}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:c==='granted'?'granted':'denied'});gtag('js',new Date());gtag('config','${GA_MEASUREMENT_ID}');`,
       },
     ],
   }),
@@ -86,6 +87,7 @@ function RootComponent() {
           <Sonner />
           <ScrollToTop />
           <Analytics />
+          <CookieConsent />
 
           <ContactModal />
           <Outlet />
