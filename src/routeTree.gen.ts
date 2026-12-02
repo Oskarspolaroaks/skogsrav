@@ -14,6 +14,7 @@ import { Route as AboutRouteImport } from './routes/about'
 import { Route as BalticsRouteImport } from './routes/baltics'
 import { Route as BelgiumRouteImport } from './routes/belgium'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as CookiePolicyRouteImport } from './routes/cookie-policy'
 import { Route as FaqRouteImport } from './routes/faq'
 import { Route as FranceRouteImport } from './routes/france'
 import { Route as GermanyRouteImport } from './routes/germany'
@@ -44,6 +45,11 @@ const BelgiumRoute = BelgiumRouteImport.update({
 const ContactRoute = ContactRouteImport.update({
   id: '/contact',
   path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CookiePolicyRoute = CookiePolicyRouteImport.update({
+  id: '/cookie-policy',
+  path: '/cookie-policy',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FaqRoute = FaqRouteImport.update({
@@ -83,6 +89,7 @@ export interface FileRoutesByFullPath {
   '/baltics': typeof BalticsRoute
   '/belgium': typeof BelgiumRoute
   '/contact': typeof ContactRoute
+  '/cookie-policy': typeof CookiePolicyRoute
   '/faq': typeof FaqRoute
   '/france': typeof FranceRoute
   '/germany': typeof GermanyRoute
@@ -96,6 +103,7 @@ export interface FileRoutesByTo {
   '/baltics': typeof BalticsRoute
   '/belgium': typeof BelgiumRoute
   '/contact': typeof ContactRoute
+  '/cookie-policy': typeof CookiePolicyRoute
   '/faq': typeof FaqRoute
   '/france': typeof FranceRoute
   '/germany': typeof GermanyRoute
@@ -110,6 +118,7 @@ export interface FileRoutesById {
   '/baltics': typeof BalticsRoute
   '/belgium': typeof BelgiumRoute
   '/contact': typeof ContactRoute
+  '/cookie-policy': typeof CookiePolicyRoute
   '/faq': typeof FaqRoute
   '/france': typeof FranceRoute
   '/germany': typeof GermanyRoute
@@ -125,6 +134,7 @@ export interface FileRouteTypes {
     | '/baltics'
     | '/belgium'
     | '/contact'
+    | '/cookie-policy'
     | '/faq'
     | '/france'
     | '/germany'
@@ -138,6 +148,7 @@ export interface FileRouteTypes {
     | '/baltics'
     | '/belgium'
     | '/contact'
+    | '/cookie-policy'
     | '/faq'
     | '/france'
     | '/germany'
@@ -151,6 +162,7 @@ export interface FileRouteTypes {
     | '/baltics'
     | '/belgium'
     | '/contact'
+    | '/cookie-policy'
     | '/faq'
     | '/france'
     | '/germany'
@@ -165,6 +177,7 @@ export interface RootRouteChildren {
   BalticsRoute: typeof BalticsRoute
   BelgiumRoute: typeof BelgiumRoute
   ContactRoute: typeof ContactRoute
+  CookiePolicyRoute: typeof CookiePolicyRoute
   FaqRoute: typeof FaqRoute
   FranceRoute: typeof FranceRoute
   GermanyRoute: typeof GermanyRoute
@@ -208,6 +221,13 @@ declare module '@tanstack/react-router' {
       path: '/contact'
       fullPath: '/contact'
       preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cookie-policy': {
+      id: '/cookie-policy'
+      path: '/cookie-policy'
+      fullPath: '/cookie-policy'
+      preLoaderRoute: typeof CookiePolicyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/faq': {
@@ -261,6 +281,7 @@ const rootRouteChildren: RootRouteChildren = {
   BalticsRoute: BalticsRoute,
   BelgiumRoute: BelgiumRoute,
   ContactRoute: ContactRoute,
+  CookiePolicyRoute: CookiePolicyRoute,
   FaqRoute: FaqRoute,
   FranceRoute: FranceRoute,
   GermanyRoute: GermanyRoute,

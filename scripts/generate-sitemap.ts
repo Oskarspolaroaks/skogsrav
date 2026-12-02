@@ -13,6 +13,7 @@ const pages = [
   { path: '/faq', priority: '0.7', changefreq: 'monthly' },
   { path: '/contact', priority: '0.8', changefreq: 'monthly' },
   { path: '/privacy-policy', priority: '0.3', changefreq: 'yearly' },
+  { path: '/cookie-policy', priority: '0.3', changefreq: 'yearly' },
 ];
 
 export function generateSitemap(): string {

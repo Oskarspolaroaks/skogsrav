@@ -214,6 +214,12 @@ export function Footer() {
                 >
                   Privacy Policy
                 </Link>
+                <Link 
+                  to="/cookie-policy" 
+                  className="text-xs text-muted-foreground hover:text-foreground transition-colors"
+                >
+                  Cookie Policy
+                </Link>
               </div>
               <div className="flex items-center gap-4 text-xs text-muted-foreground">
                 <span>VAT Registered</span>
